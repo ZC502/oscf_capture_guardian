@@ -1,0 +1,1804 @@
+{
+  "frames": {
+    "0": {
+      "gripper_box": [
+        [
+          174.0,
+          128.0
+        ],
+        [
+          226.0,
+          156.0
+        ]
+      ],
+      "object_box": [
+        [
+          186.0,
+          161.0
+        ],
+        [
+          224.0,
+          195.0
+        ]
+      ],
+      "primitive_skill": "reach",
+      "contact_frame": 22
+    },
+    "1": {
+      "gripper_box": [
+        [
+          174.0,
+          128.0
+        ],
+        [
+          226.0,
+          156.0
+        ]
+      ],
+      "object_box": [
+        [
+          186.0,
+          161.0
+        ],
+        [
+          224.0,
+          195.0
+        ]
+      ],
+      "primitive_skill": "reach",
+      "contact_frame": 22
+    },
+    "2": {
+      "gripper_box": [
+        [
+          174.0,
+          128.0
+        ],
+        [
+          226.0,
+          156.0
+        ]
+      ],
+      "object_box": [
+        [
+          186.0,
+          161.0
+        ],
+        [
+          224.0,
+          195.0
+        ]
+      ],
+      "primitive_skill": "reach",
+      "contact_frame": 22
+    },
+    "3": {
+      "gripper_box": [
+        [
+          174.0,
+          128.0
+        ],
+        [
+          226.0,
+          156.0
+        ]
+      ],
+      "object_box": [
+        [
+          186.0,
+          161.0
+        ],
+        [
+          224.0,
+          195.0
+        ]
+      ],
+      "primitive_skill": "reach",
+      "contact_frame": 22
+    },
+    "4": {
+      "gripper_box": [
+        [
+          174.0,
+          128.0
+        ],
+        [
+          226.0,
+          156.0
+        ]
+      ],
+      "object_box": [
+        [
+          186.0,
+          161.0
+        ],
+        [
+          224.0,
+          195.0
+        ]
+      ],
+      "primitive_skill": "reach",
+      "contact_frame": 22
+    },
+    "5": {
+      "gripper_box": [
+        [
+          174.0,
+          128.0
+        ],
+        [
+          226.0,
+          156.0
+        ]
+      ],
+      "object_box": [
+        [
+          186.0,
+          161.0
+        ],
+        [
+          224.0,
+          195.0
+        ]
+      ],
+      "primitive_skill": "reach",
+      "contact_frame": 22
+    },
+    "6": {
+      "gripper_box": [
+        [
+          174.0,
+          128.0
+        ],
+        [
+          226.0,
+          156.0
+        ]
+      ],
+      "object_box": [
+        [
+          186.0,
+          161.0
+        ],
+        [
+          224.0,
+          195.0
+        ]
+      ],
+      "primitive_skill": "reach",
+      "contact_frame": 22
+    },
+    "7": {
+      "gripper_box": [
+        [
+          174.0,
+          128.0
+        ],
+        [
+          226.0,
+          156.0
+        ]
+      ],
+      "object_box": [
+        [
+          186.0,
+          161.0
+        ],
+        [
+          224.0,
+          195.0
+        ]
+      ],
+      "primitive_skill": "reach",
+      "contact_frame": 22
+    },
+    "8": {
+      "gripper_box": [
+        [
+          174.0,
+          128.0
+        ],
+        [
+          226.0,
+          156.0
+        ]
+      ],
+      "object_box": [
+        [
+          186.0,
+          161.0
+        ],
+        [
+          224.0,
+          195.0
+        ]
+      ],
+      "primitive_skill": "reach",
+      "contact_frame": 22
+    },
+    "9": {
+      "gripper_box": [
+        [
+          174.0,
+          128.0
+        ],
+        [
+          226.0,
+          156.0
+        ]
+      ],
+      "object_box": [
+        [
+          186.0,
+          161.0
+        ],
+        [
+          224.0,
+          195.0
+        ]
+      ],
+      "primitive_skill": "reach",
+      "contact_frame": 22
+    },
+    "10": {
+      "gripper_box": [
+        [
+          174.0,
+          128.0
+        ],
+        [
+          226.0,
+          156.0
+        ]
+      ],
+      "object_box": [
+        [
+          186.0,
+          161.0
+        ],
+        [
+          224.0,
+          195.0
+        ]
+      ],
+      "primitive_skill": "reach",
+      "contact_frame": 22
+    },
+    "11": {
+      "gripper_box": [
+        [
+          174.0,
+          128.0
+        ],
+        [
+          226.0,
+          156.0
+        ]
+      ],
+      "object_box": [
+        [
+          186.0,
+          161.0
+        ],
+        [
+          224.0,
+          195.0
+        ]
+      ],
+      "primitive_skill": "reach",
+      "contact_frame": 22
+    },
+    "12": {
+      "gripper_box": [
+        [
+          174.0,
+          128.0
+        ],
+        [
+          226.0,
+          156.0
+        ]
+      ],
+      "object_box": [
+        [
+          186.0,
+          161.0
+        ],
+        [
+          224.0,
+          195.0
+        ]
+      ],
+      "primitive_skill": "reach",
+      "contact_frame": 22
+    },
+    "13": {
+      "gripper_box": [
+        [
+          174.0,
+          128.0
+        ],
+        [
+          226.0,
+          156.0
+        ]
+      ],
+      "object_box": [
+        [
+          186.0,
+          161.0
+        ],
+        [
+          224.0,
+          195.0
+        ]
+      ],
+      "primitive_skill": "reach",
+      "contact_frame": 22
+    },
+    "14": {
+      "gripper_box": [
+        [
+          174.0,
+          128.0
+        ],
+        [
+          226.0,
+          156.0
+        ]
+      ],
+      "object_box": [
+        [
+          186.0,
+          161.0
+        ],
+        [
+          224.0,
+          195.0
+        ]
+      ],
+      "primitive_skill": "reach",
+      "contact_frame": 22
+    },
+    "15": {
+      "gripper_box": [
+        [
+          174.0,
+          128.0
+        ],
+        [
+          226.0,
+          156.0
+        ]
+      ],
+      "object_box": [
+        [
+          186.0,
+          161.0
+        ],
+        [
+          224.0,
+          195.0
+        ]
+      ],
+      "primitive_skill": "reach",
+      "contact_frame": 22
+    },
+    "16": {
+      "gripper_box": [
+        [
+          174.0,
+          128.0
+        ],
+        [
+          226.0,
+          156.0
+        ]
+      ],
+      "object_box": [
+        [
+          186.0,
+          161.0
+        ],
+        [
+          224.0,
+          195.0
+        ]
+      ],
+      "primitive_skill": "reach",
+      "contact_frame": 22
+    },
+    "17": {
+      "gripper_box": [
+        [
+          174.0,
+          128.0
+        ],
+        [
+          226.0,
+          156.0
+        ]
+      ],
+      "object_box": [
+        [
+          186.0,
+          161.0
+        ],
+        [
+          224.0,
+          195.0
+        ]
+      ],
+      "primitive_skill": "reach",
+      "contact_frame": 22
+    },
+    "18": {
+      "gripper_box": [
+        [
+          174.0,
+          128.0
+        ],
+        [
+          226.0,
+          156.0
+        ]
+      ],
+      "object_box": [
+        [
+          186.0,
+          161.0
+        ],
+        [
+          224.0,
+          195.0
+        ]
+      ],
+      "primitive_skill": "reach",
+      "contact_frame": 22
+    },
+    "19": {
+      "gripper_box": [
+        [
+          174.0,
+          128.0
+        ],
+        [
+          226.0,
+          156.0
+        ]
+      ],
+      "object_box": [
+        [
+          186.0,
+          161.0
+        ],
+        [
+          224.0,
+          195.0
+        ]
+      ],
+      "primitive_skill": "reach",
+      "contact_frame": 22
+    },
+    "20": {
+      "gripper_box": [
+        [
+          174.0,
+          128.0
+        ],
+        [
+          226.0,
+          156.0
+        ]
+      ],
+      "object_box": [
+        [
+          186.0,
+          161.0
+        ],
+        [
+          224.0,
+          195.0
+        ]
+      ],
+      "primitive_skill": "reach",
+      "contact_frame": 22
+    },
+    "21": {
+      "gripper_box": [
+        [
+          174.0,
+          128.0
+        ],
+        [
+          226.0,
+          156.0
+        ]
+      ],
+      "object_box": [
+        [
+          186.0,
+          161.0
+        ],
+        [
+          224.0,
+          195.0
+        ]
+      ],
+      "primitive_skill": "reach",
+      "contact_frame": 22
+    },
+    "22": {
+      "gripper_box": [
+        [
+          174.0,
+          116.0
+        ],
+        [
+          226.0,
+          144.0
+        ]
+      ],
+      "object_box": [
+        [
+          186.0,
+          161.0
+        ],
+        [
+          224.0,
+          195.0
+        ]
+      ],
+      "primitive_skill": "manipulate",
+      "contact_frame": 22
+    },
+    "23": {
+      "gripper_box": [
+        [
+          176.2,
+          116.0
+        ],
+        [
+          228.2,
+          144.0
+        ]
+      ],
+      "object_box": [
+        [
+          188.2,
+          161.0
+        ],
+        [
+          226.2,
+          195.0
+        ]
+      ],
+      "primitive_skill": "manipulate",
+      "contact_frame": 22
+    },
+    "24": {
+      "gripper_box": [
+        [
+          178.4,
+          116.0
+        ],
+        [
+          230.4,
+          144.0
+        ]
+      ],
+      "object_box": [
+        [
+          190.4,
+          161.0
+        ],
+        [
+          228.4,
+          195.0
+        ]
+      ],
+      "primitive_skill": "manipulate",
+      "contact_frame": 22
+    },
+    "25": {
+      "gripper_box": [
+        [
+          180.6,
+          116.0
+        ],
+        [
+          232.6,
+          144.0
+        ]
+      ],
+      "object_box": [
+        [
+          192.6,
+          161.0
+        ],
+        [
+          230.6,
+          195.0
+        ]
+      ],
+      "primitive_skill": "manipulate",
+      "contact_frame": 22
+    },
+    "26": {
+      "gripper_box": [
+        [
+          182.8,
+          116.0
+        ],
+        [
+          234.8,
+          144.0
+        ]
+      ],
+      "object_box": [
+        [
+          194.8,
+          161.0
+        ],
+        [
+          232.8,
+          195.0
+        ]
+      ],
+      "primitive_skill": "manipulate",
+      "contact_frame": 22
+    },
+    "27": {
+      "gripper_box": [
+        [
+          185.0,
+          116.0
+        ],
+        [
+          237.0,
+          144.0
+        ]
+      ],
+      "object_box": [
+        [
+          197.0,
+          161.0
+        ],
+        [
+          235.0,
+          195.0
+        ]
+      ],
+      "primitive_skill": "manipulate",
+      "contact_frame": 22
+    },
+    "28": {
+      "gripper_box": [
+        [
+          187.2,
+          116.0
+        ],
+        [
+          239.2,
+          144.0
+        ]
+      ],
+      "object_box": [
+        [
+          199.2,
+          161.0
+        ],
+        [
+          237.2,
+          195.0
+        ]
+      ],
+      "primitive_skill": "manipulate",
+      "contact_frame": 22
+    },
+    "29": {
+      "gripper_box": [
+        [
+          189.4,
+          116.0
+        ],
+        [
+          241.4,
+          144.0
+        ]
+      ],
+      "object_box": [
+        [
+          201.4,
+          161.0
+        ],
+        [
+          239.4,
+          195.0
+        ]
+      ],
+      "primitive_skill": "manipulate",
+      "contact_frame": 22
+    },
+    "30": {
+      "gripper_box": [
+        [
+          191.6,
+          116.0
+        ],
+        [
+          243.6,
+          144.0
+        ]
+      ],
+      "object_box": [
+        [
+          203.6,
+          161.0
+        ],
+        [
+          241.6,
+          195.0
+        ]
+      ],
+      "primitive_skill": "manipulate",
+      "contact_frame": 22
+    },
+    "31": {
+      "gripper_box": [
+        [
+          193.8,
+          116.0
+        ],
+        [
+          245.8,
+          144.0
+        ]
+      ],
+      "object_box": [
+        [
+          205.8,
+          161.0
+        ],
+        [
+          243.8,
+          195.0
+        ]
+      ],
+      "primitive_skill": "manipulate",
+      "contact_frame": 22
+    },
+    "32": {
+      "gripper_box": [
+        [
+          196.0,
+          116.0
+        ],
+        [
+          248.0,
+          144.0
+        ]
+      ],
+      "object_box": [
+        [
+          208.0,
+          161.0
+        ],
+        [
+          246.0,
+          195.0
+        ]
+      ],
+      "primitive_skill": "manipulate",
+      "contact_frame": 22
+    },
+    "33": {
+      "gripper_box": [
+        [
+          198.2,
+          116.0
+        ],
+        [
+          250.2,
+          144.0
+        ]
+      ],
+      "object_box": [
+        [
+          210.2,
+          161.0
+        ],
+        [
+          248.2,
+          195.0
+        ]
+      ],
+      "primitive_skill": "manipulate",
+      "contact_frame": 22
+    },
+    "34": {
+      "gripper_box": [
+        [
+          200.4,
+          116.0
+        ],
+        [
+          252.4,
+          144.0
+        ]
+      ],
+      "object_box": [
+        [
+          212.4,
+          161.0
+        ],
+        [
+          250.4,
+          195.0
+        ]
+      ],
+      "primitive_skill": "manipulate",
+      "contact_frame": 22
+    },
+    "35": {
+      "gripper_box": [
+        [
+          202.6,
+          116.0
+        ],
+        [
+          254.6,
+          144.0
+        ]
+      ],
+      "object_box": [
+        [
+          214.6,
+          161.0
+        ],
+        [
+          252.6,
+          195.0
+        ]
+      ],
+      "primitive_skill": "manipulate",
+      "contact_frame": 22
+    },
+    "36": {
+      "gripper_box": [
+        [
+          204.8,
+          116.0
+        ],
+        [
+          256.8,
+          144.0
+        ]
+      ],
+      "object_box": [
+        [
+          216.8,
+          161.0
+        ],
+        [
+          254.8,
+          195.0
+        ]
+      ],
+      "primitive_skill": "manipulate",
+      "contact_frame": 22
+    },
+    "37": {
+      "gripper_box": [
+        [
+          207.0,
+          116.0
+        ],
+        [
+          259.0,
+          144.0
+        ]
+      ],
+      "object_box": [
+        [
+          219.0,
+          161.0
+        ],
+        [
+          257.0,
+          195.0
+        ]
+      ],
+      "primitive_skill": "manipulate",
+      "contact_frame": 22
+    },
+    "38": {
+      "gripper_box": [
+        [
+          209.2,
+          116.0
+        ],
+        [
+          261.2,
+          144.0
+        ]
+      ],
+      "object_box": [
+        [
+          221.2,
+          161.0
+        ],
+        [
+          259.2,
+          195.0
+        ]
+      ],
+      "primitive_skill": "manipulate",
+      "contact_frame": 22
+    },
+    "39": {
+      "gripper_box": [
+        [
+          211.4,
+          116.0
+        ],
+        [
+          263.4,
+          144.0
+        ]
+      ],
+      "object_box": [
+        [
+          223.4,
+          161.0
+        ],
+        [
+          261.4,
+          195.0
+        ]
+      ],
+      "primitive_skill": "manipulate",
+      "contact_frame": 22
+    },
+    "40": {
+      "gripper_box": [
+        [
+          213.6,
+          116.0
+        ],
+        [
+          265.6,
+          144.0
+        ]
+      ],
+      "object_box": [
+        [
+          225.6,
+          161.0
+        ],
+        [
+          263.6,
+          195.0
+        ]
+      ],
+      "primitive_skill": "manipulate",
+      "contact_frame": 22
+    },
+    "41": {
+      "gripper_box": [
+        [
+          215.8,
+          116.0
+        ],
+        [
+          267.8,
+          144.0
+        ]
+      ],
+      "object_box": [
+        [
+          227.8,
+          161.0
+        ],
+        [
+          265.8,
+          195.0
+        ]
+      ],
+      "primitive_skill": "manipulate",
+      "contact_frame": 22
+    },
+    "42": {
+      "gripper_box": [
+        [
+          218.0,
+          116.0
+        ],
+        [
+          270.0,
+          144.0
+        ]
+      ],
+      "object_box": [
+        [
+          230.0,
+          161.0
+        ],
+        [
+          268.0,
+          195.0
+        ]
+      ],
+      "primitive_skill": "manipulate",
+      "contact_frame": 22
+    },
+    "43": {
+      "gripper_box": [
+        [
+          220.2,
+          116.0
+        ],
+        [
+          272.2,
+          144.0
+        ]
+      ],
+      "object_box": [
+        [
+          232.2,
+          161.0
+        ],
+        [
+          270.2,
+          195.0
+        ]
+      ],
+      "primitive_skill": "manipulate",
+      "contact_frame": 22
+    },
+    "44": {
+      "gripper_box": [
+        [
+          222.4,
+          116.0
+        ],
+        [
+          274.4,
+          144.0
+        ]
+      ],
+      "object_box": [
+        [
+          234.4,
+          161.0
+        ],
+        [
+          272.4,
+          195.0
+        ]
+      ],
+      "primitive_skill": "manipulate",
+      "contact_frame": 22
+    },
+    "45": {
+      "gripper_box": [
+        [
+          224.6,
+          116.0
+        ],
+        [
+          276.6,
+          144.0
+        ]
+      ],
+      "object_box": [
+        [
+          236.6,
+          161.0
+        ],
+        [
+          274.6,
+          195.0
+        ]
+      ],
+      "primitive_skill": "manipulate",
+      "contact_frame": 22
+    },
+    "46": {
+      "gripper_box": [
+        [
+          226.8,
+          116.0
+        ],
+        [
+          278.8,
+          144.0
+        ]
+      ],
+      "object_box": [
+        [
+          238.8,
+          161.0
+        ],
+        [
+          276.8,
+          195.0
+        ]
+      ],
+      "primitive_skill": "manipulate",
+      "contact_frame": 22
+    },
+    "47": {
+      "gripper_box": [
+        [
+          229.0,
+          116.0
+        ],
+        [
+          281.0,
+          144.0
+        ]
+      ],
+      "object_box": [
+        [
+          241.0,
+          161.0
+        ],
+        [
+          279.0,
+          195.0
+        ]
+      ],
+      "primitive_skill": "manipulate",
+      "contact_frame": 22
+    },
+    "48": {
+      "gripper_box": [
+        [
+          231.2,
+          116.0
+        ],
+        [
+          283.2,
+          144.0
+        ]
+      ],
+      "object_box": [
+        [
+          243.2,
+          161.0
+        ],
+        [
+          281.2,
+          195.0
+        ]
+      ],
+      "primitive_skill": "manipulate",
+      "contact_frame": 22
+    },
+    "49": {
+      "gripper_box": [
+        [
+          233.39999999999998,
+          116.0
+        ],
+        [
+          285.4,
+          144.0
+        ]
+      ],
+      "object_box": [
+        [
+          245.39999999999998,
+          161.0
+        ],
+        [
+          283.4,
+          195.0
+        ]
+      ],
+      "primitive_skill": "manipulate",
+      "contact_frame": 22
+    },
+    "50": {
+      "gripper_box": [
+        [
+          235.60000000000002,
+          116.0
+        ],
+        [
+          287.6,
+          144.0
+        ]
+      ],
+      "object_box": [
+        [
+          247.60000000000002,
+          161.0
+        ],
+        [
+          285.6,
+          195.0
+        ]
+      ],
+      "primitive_skill": "manipulate",
+      "contact_frame": 22
+    },
+    "51": {
+      "gripper_box": [
+        [
+          237.8,
+          116.0
+        ],
+        [
+          289.8,
+          144.0
+        ]
+      ],
+      "object_box": [
+        [
+          249.8,
+          161.0
+        ],
+        [
+          287.8,
+          195.0
+        ]
+      ],
+      "primitive_skill": "manipulate",
+      "contact_frame": 22
+    },
+    "52": {
+      "gripper_box": [
+        [
+          240.0,
+          116.0
+        ],
+        [
+          292.0,
+          144.0
+        ]
+      ],
+      "object_box": [
+        [
+          252.0,
+          161.0
+        ],
+        [
+          290.0,
+          195.0
+        ]
+      ],
+      "primitive_skill": "manipulate",
+      "contact_frame": 22
+    },
+    "53": {
+      "gripper_box": [
+        [
+          242.2,
+          116.0
+        ],
+        [
+          294.2,
+          144.0
+        ]
+      ],
+      "object_box": [
+        [
+          254.2,
+          161.0
+        ],
+        [
+          292.2,
+          195.0
+        ]
+      ],
+      "primitive_skill": "manipulate",
+      "contact_frame": 22
+    },
+    "54": {
+      "gripper_box": [
+        [
+          244.39999999999998,
+          116.0
+        ],
+        [
+          296.4,
+          144.0
+        ]
+      ],
+      "object_box": [
+        [
+          256.4,
+          161.0
+        ],
+        [
+          294.4,
+          195.0
+        ]
+      ],
+      "primitive_skill": "manipulate",
+      "contact_frame": 22
+    },
+    "55": {
+      "gripper_box": [
+        [
+          246.60000000000002,
+          116.0
+        ],
+        [
+          298.6,
+          144.0
+        ]
+      ],
+      "object_box": [
+        [
+          258.6,
+          161.0
+        ],
+        [
+          296.6,
+          195.0
+        ]
+      ],
+      "primitive_skill": "manipulate",
+      "contact_frame": 22
+    },
+    "56": {
+      "gripper_box": [
+        [
+          248.8,
+          116.0
+        ],
+        [
+          300.8,
+          144.0
+        ]
+      ],
+      "object_box": [
+        [
+          260.8,
+          161.0
+        ],
+        [
+          298.8,
+          195.0
+        ]
+      ],
+      "primitive_skill": "manipulate",
+      "contact_frame": 22
+    },
+    "57": {
+      "gripper_box": [
+        [
+          251.0,
+          116.0
+        ],
+        [
+          303.0,
+          144.0
+        ]
+      ],
+      "object_box": [
+        [
+          263.0,
+          161.0
+        ],
+        [
+          301.0,
+          195.0
+        ]
+      ],
+      "primitive_skill": "manipulate",
+      "contact_frame": 22
+    },
+    "58": {
+      "gripper_box": [
+        [
+          253.2,
+          116.0
+        ],
+        [
+          305.2,
+          144.0
+        ]
+      ],
+      "object_box": [
+        [
+          265.2,
+          161.0
+        ],
+        [
+          303.2,
+          195.0
+        ]
+      ],
+      "primitive_skill": "manipulate",
+      "contact_frame": 22
+    },
+    "59": {
+      "gripper_box": [
+        [
+          255.39999999999998,
+          116.0
+        ],
+        [
+          307.4,
+          144.0
+        ]
+      ],
+      "object_box": [
+        [
+          267.4,
+          161.0
+        ],
+        [
+          305.4,
+          195.0
+        ]
+      ],
+      "primitive_skill": "manipulate",
+      "contact_frame": 22
+    },
+    "60": {
+      "gripper_box": [
+        [
+          257.6,
+          116.0
+        ],
+        [
+          309.6,
+          144.0
+        ]
+      ],
+      "object_box": [
+        [
+          269.6,
+          161.0
+        ],
+        [
+          307.6,
+          195.0
+        ]
+      ],
+      "primitive_skill": "manipulate",
+      "contact_frame": 22
+    },
+    "61": {
+      "gripper_box": [
+        [
+          259.8,
+          116.0
+        ],
+        [
+          311.8,
+          144.0
+        ]
+      ],
+      "object_box": [
+        [
+          271.8,
+          161.0
+        ],
+        [
+          309.8,
+          195.0
+        ]
+      ],
+      "primitive_skill": "manipulate",
+      "contact_frame": 22
+    },
+    "62": {
+      "gripper_box": [
+        [
+          262.0,
+          116.0
+        ],
+        [
+          314.0,
+          144.0
+        ]
+      ],
+      "object_box": [
+        [
+          274.0,
+          161.0
+        ],
+        [
+          312.0,
+          195.0
+        ]
+      ],
+      "primitive_skill": "manipulate",
+      "contact_frame": 22
+    },
+    "63": {
+      "gripper_box": [
+        [
+          264.2,
+          116.0
+        ],
+        [
+          316.2,
+          144.0
+        ]
+      ],
+      "object_box": [
+        [
+          276.2,
+          161.0
+        ],
+        [
+          314.2,
+          195.0
+        ]
+      ],
+      "primitive_skill": "manipulate",
+      "contact_frame": 22
+    },
+    "64": {
+      "gripper_box": [
+        [
+          266.4,
+          116.0
+        ],
+        [
+          318.4,
+          144.0
+        ]
+      ],
+      "object_box": [
+        [
+          278.4,
+          161.0
+        ],
+        [
+          316.4,
+          195.0
+        ]
+      ],
+      "primitive_skill": "manipulate",
+      "contact_frame": 22
+    },
+    "65": {
+      "gripper_box": [
+        [
+          268.6,
+          116.0
+        ],
+        [
+          320.6,
+          144.0
+        ]
+      ],
+      "object_box": [
+        [
+          280.6,
+          161.0
+        ],
+        [
+          318.6,
+          195.0
+        ]
+      ],
+      "primitive_skill": "manipulate",
+      "contact_frame": 22
+    },
+    "66": {
+      "gripper_box": [
+        [
+          270.8,
+          116.0
+        ],
+        [
+          322.8,
+          144.0
+        ]
+      ],
+      "object_box": [
+        [
+          282.8,
+          161.0
+        ],
+        [
+          320.8,
+          195.0
+        ]
+      ],
+      "primitive_skill": "manipulate",
+      "contact_frame": 22
+    },
+    "67": {
+      "gripper_box": [
+        [
+          273.0,
+          116.0
+        ],
+        [
+          325.0,
+          144.0
+        ]
+      ],
+      "object_box": [
+        [
+          285.0,
+          161.0
+        ],
+        [
+          323.0,
+          195.0
+        ]
+      ],
+      "primitive_skill": "manipulate",
+      "contact_frame": 22
+    },
+    "68": {
+      "gripper_box": [
+        [
+          275.2,
+          116.0
+        ],
+        [
+          327.2,
+          144.0
+        ]
+      ],
+      "object_box": [
+        [
+          287.2,
+          161.0
+        ],
+        [
+          325.2,
+          195.0
+        ]
+      ],
+      "primitive_skill": "manipulate",
+      "contact_frame": 22
+    },
+    "69": {
+      "gripper_box": [
+        [
+          277.4,
+          116.0
+        ],
+        [
+          329.4,
+          144.0
+        ]
+      ],
+      "object_box": [
+        [
+          289.4,
+          161.0
+        ],
+        [
+          327.4,
+          195.0
+        ]
+      ],
+      "primitive_skill": "manipulate",
+      "contact_frame": 22
+    },
+    "70": {
+      "gripper_box": [
+        [
+          279.6,
+          116.0
+        ],
+        [
+          331.6,
+          144.0
+        ]
+      ],
+      "object_box": [
+        [
+          291.6,
+          161.0
+        ],
+        [
+          329.6,
+          195.0
+        ]
+      ],
+      "primitive_skill": "manipulate",
+      "contact_frame": 22
+    },
+    "71": {
+      "gripper_box": [
+        [
+          281.8,
+          116.0
+        ],
+        [
+          333.8,
+          144.0
+        ]
+      ],
+      "object_box": [
+        [
+          293.8,
+          161.0
+        ],
+        [
+          331.8,
+          195.0
+        ]
+      ],
+      "primitive_skill": "manipulate",
+      "contact_frame": 22
+    },
+    "72": {
+      "gripper_box": [
+        [
+          284.0,
+          116.0
+        ],
+        [
+          336.0,
+          144.0
+        ]
+      ],
+      "object_box": [
+        [
+          296.0,
+          161.0
+        ],
+        [
+          334.0,
+          195.0
+        ]
+      ],
+      "primitive_skill": "manipulate",
+      "contact_frame": 22
+    },
+    "73": {
+      "gripper_box": [
+        [
+          286.2,
+          116.0
+        ],
+        [
+          338.2,
+          144.0
+        ]
+      ],
+      "object_box": [
+        [
+          298.2,
+          161.0
+        ],
+        [
+          336.2,
+          195.0
+        ]
+      ],
+      "primitive_skill": "manipulate",
+      "contact_frame": 22
+    },
+    "74": {
+      "gripper_box": [
+        [
+          288.4,
+          116.0
+        ],
+        [
+          340.4,
+          144.0
+        ]
+      ],
+      "object_box": [
+        [
+          300.4,
+          161.0
+        ],
+        [
+          338.4,
+          195.0
+        ]
+      ],
+      "primitive_skill": "manipulate",
+      "contact_frame": 22
+    }
+  }
+}
