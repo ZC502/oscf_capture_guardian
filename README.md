@@ -9,7 +9,8 @@ OSCF Capture Guardian is an experimental, **local-first, training-free** post-re
 
 ![Real RoboInter DROID-derived annotation review candidate near frame 36](assets/robointer_droid_71062_event_36.gif)
 
-*Real RoboInter Demo review candidate from the DROID-sourced episode `71062_exterior_image_2_left`. OSCF flagged a possible annotation / gripper–object temporal inconsistency; **this is not an independently verified data error**. This compressed GIF is for navigation only—verify against the [official source MP4 and LMDB annotations](https://huggingface.co/datasets/InternRobotics/RoboInter-Data/tree/main/Annotation_demo_app), using the [RoboInter Demo viewer](https://github.com/InternRobotics/RoboInter/tree/main/RoboInterData-Demo) if helpful. [Source attribution and media license](THIRD_PARTY_MEDIA.md).*
+*Real RoboInter Demo review candidate from the DROID-sourced episode `71062_exterior_image_2_left`. OSCF flagged a possible annotation / gripper–object temporal inconsistency; **this is not an independently verified data error**. This compressed GIF is for navigation only—verify against the [official source MP4 and LMDB annotations](https://huggingface.co/datasets/InternRobotics/RoboInter-Data/tree/main/Annotation_demo_app), using the [RoboInter Demo viewer](https://github.com/InternRobotics/RoboInter/tree/main/RoboInterData-Demo) if helpful. Source video: DROID Dataset Team (CC BY 4.0). Annotations: RoboInter. Preview overlays and compression: OSCF Capture Guardian.*
+
 
 [See a second review candidate from the same recorded episode](assets/robointer_droid_71062_event_205.gif) (near frame 205). **No source MP4 or LMDB is redistributed in this repository.**
 
