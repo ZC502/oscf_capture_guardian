@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OSCF Capture Guardian · Episode Review</title><style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#152336;--border:#304258;--txt:#edf3fa;--muted:#a3b6c8;--gold:#f3c46f;--blue:#7cd5ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:14px/1.55 system-ui,-apple-system,'Segoe UI',Arial,sans-serif}header{padding:15px 24px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px;flex-wrap:wrap}header strong{font-size:20px}small,.muted{color:var(--muted)}.tag{padding:2px 8px;border:1px solid #4c657e;background:#22354b;border-radius:6px;font-size:12px}.layout{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(315px,1fr);gap:16px;padding:18px;max-width:1660px;margin:auto}.panel{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:14px;min-width:0}.stage{position:relative;aspect-ratio:16/9;background:#060a10;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:8px}.stage video,.stage img{width:100%;height:100%;object-fit:contain;display:block}.stage canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.buttons{margin:10px 0}.buttons button,select,.buttons a{background:#274059;color:var(--txt);border:1px solid #42617c;border-radius:6px;padding:6px 12px;cursor:pointer;text-decoration:none;font:inherit}.buttons button:hover{background:#375472}.buttons button.active{outline:2px solid var(--gold)}.help{font-size:12px;color:var(--muted)}.slider{width:100%;accent-color:#edb85b}.timeline{position:relative;height:14px;background:#344355;border-radius:3px;margin:10px 0;cursor:pointer;overflow:hidden}.timeline i{position:absolute;top:0;height:100%;background:#f5b852;min-width:4px;opacity:.9}.stat{font-size:13px;color:var(--muted);margin:9px 0}.event{border:1px solid #334962;background:#132136;padding:12px;margin:8px 0;border-radius:9px;cursor:pointer}.event.selected{border-color:#eab86c;background:#253349}.event strong{font-size:13px}.event .meta{font-size:12px;color:var(--muted)}.score{color:#f1bb70}.review{background:#203044;border-radius:9px;padding:13px}.review button{padding:7px 9px;font:inherit;border:1px solid #48617e;background:#2a4056;color:#eff6ff;border-radius:6px;cursor:pointer}.review button.selected{background:#145745;border-color:#5cc1a3}.footer{font-size:12px;color:var(--muted);padding:10px 24px 20px}.notice{background:#3e3426;border-left:3px solid var(--gold);padding:9px 12px;font-size:12px;margin:9px 0}.sidebar{max-height:88vh;overflow:auto}.error{color:#ffafa5}@media(max-width:850px){.layout{grid-template-columns:1fr}.sidebar{max-height:none}}
+</style></head><body>
+<header><strong>OSCF / Capture Guardian</strong><span class="tag">v0.1.2 · End-of-Episode</span><span class="muted" id="episodeName">Loading episode...</span></header>
+<main class="layout"><section class="panel">
+<div class="stage"><video id="video" playsinline muted controls preload="metadata" src="/video"></video><img id="frameFallback" alt="Decoded-frame review" style="display:none"><canvas id="overlay"></canvas></div>
+<div class="row buttons"><button id="mode">Switch to frame playback</button><button id="autoplay">▶ Play frames</button><button id="stepBack">◀ Previous frame</button><button id="stepForward">Next frame ▶</button><button id="prev">◀ Previous event</button><button id="next">Next event ▶</button><a id="gif" href="/api/gif" target="_blank">↓ Export preview GIF</a></div>
+<div class="help" id="playNotice">Frame mode plays the complete episode sequentially at up to 12 displayed frames/second (slow-motion for higher-FPS source videos).</div><div id="timeline" class="timeline"></div><input type="range" id="slider" class="slider" min="0" max="100" value="0"><div class="stat" id="position"></div>
+<div class="notice">Automated results are review suggestions, not proof of task success, physical contact, causal behavior, or invalid source data. Missing depth and confidence information is not fabricated.</div>
+<div class="stat" id="stats"></div></section>
+<aside class="sidebar"><div class="panel"><h3 style="margin-top:0">End-of-episode recommendation</h3><h2 id="verdict">...</h2><div id="detail" class="muted"></div></div>
+<div class="panel" style="margin-top:12px"><h3 style="margin-top:0">Review candidates · Click to jump</h3><div id="events"></div></div>
+<div class="panel" style="margin-top:12px"><h3>Human review</h3><p id="selectedHint" class="muted">Select a candidate to review.</p><div class="row review" id="reviewButtons"><button data-verdict="issue">Worth checking</button><button data-verdict="ordinary">No issue observed</button><button data-verdict="uncertain">Uncertain</button><button data-verdict="recapture">Recapture suggested (human)</button><button data-verdict="clear">Clear label</button></div><p class="help" id="saved">Reviews are saved locally; source video and RoboInter annotations are unchanged.</p></div>
+<div class="panel" style="margin-top:12px"><h3>Experimental octonion features</h3><div class="muted" id="oct">Research-only ablation features, excluded from automatic OK / REVIEW decisions.</div></div></aside></main>
+<div class="footer">OSCF Capture Guardian research preview · Local-only (127.0.0.1) · RoboInter LMDB integration is a research preview · Post-capture audit (not live streaming).</div>
+<script>
+let report=null,reviews={},selected=null,frameMode=false,frame=0,videoUnsupported=false;
+let framePlaying=false, frameTimer=null;const PREVIEW_FPS=12;
+const $=id=>document.getElementById(id), video=$('video'), slider=$('slider'), canvas=$('overlay'), img=$('frameFallback');
+const fmt=(n,p=3)=>Number(n).toFixed(p);
+const events=()=>report?.events||[];
+function stopFramePlayback(){framePlaying=false;if(frameTimer!==null){clearTimeout(frameTimer);frameTimer=null};$('autoplay').textContent='▶ Play frames'}
+function scheduleFrame(){if(!framePlaying)return;if(frame>=report.frame_count-1){stopFramePlayback();return};if(frameTimer!==null)clearTimeout(frameTimer);frameTimer=setTimeout(()=>{frameTimer=null;frameAt(frame+1)},Math.round(1000/PREVIEW_FPS))}
+function toggleFramePlayback(){if(framePlaying){stopFramePlayback();return};if(!frameMode)setMode(true);framePlaying=true;$('autoplay').textContent='⏸ Pause';if(img.complete&&img.naturalWidth>0)scheduleFrame()}
+function frameAt(f){frame=Math.max(0,Math.min(report.frame_count-1,Math.round(f)));slider.value=String(frame);let ph=$('timeline').querySelector('.playhead');if(ph)ph.style.left=`${100*frame/Math.max(1,report.frame_count-1)}%`;
+  $('position').textContent=`Frame ${frame+1}/${report.frame_count} · t=${fmt(frame/report.fps,2)}s · ${frameMode?'frame mode': 'video mode'}`;
+  if(frameMode){img.src='/api/frame?f='+frame;canvas.style.display='none'}else{if(video.readyState>0)video.currentTime=frame/report.fps;draw()}}
+function setMode(force){const next=typeof(force)==='boolean'?force:!frameMode;
+ if(!next&&videoUnsupported){$('playNotice').textContent='Browser cannot decode this MP4 codec. Use continuous decoded-frame playback.';return}
+ stopFramePlayback();frameMode=next; video.pause();
+ video.style.display=frameMode?'none':'block';img.style.display=frameMode?'block':'none'; canvas.style.display=frameMode?'none':'block';$('mode').textContent=frameMode?'Switch to original video':'Switch to frame playback';
+ frameAt(frame)}
+function draw(){if(!report||frameMode)return;
+ const st=video.getBoundingClientRect(); if(!st.width||!st.height)return;
+ const dpr=window.devicePixelRatio||1;canvas.width=st.width*dpr;canvas.height=st.height*dpr;
+ const c=canvas.getContext('2d');c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,st.width,st.height);
+ const intrinsicW=video.videoWidth||report.width,intrinsicH=video.videoHeight||report.height;
+ const scale=Math.min(st.width/intrinsicW,st.height/intrinsicH),offX=(st.width-intrinsicW*scale)/2,offY=(st.height-intrinsicH*scale)/2;
+ const row=report.frames[Math.min(frame,report.frames.length-1)];if(!row)return;
+ for(const [key,color] of [['gripper','#ffc664'],['object','#7ed8ff']]){let b=row[key];if(!b)continue;
+ let x=offX+b[0]*scale,y=offY+b[1]*scale,w=(b[2]-b[0])*scale,h=(b[3]-b[1])*scale;
+ c.strokeStyle=color;c.lineWidth=3;c.strokeRect(x,y,w,h);c.font='bold 15px sans-serif';
+ const label=key.toUpperCase();let tw=c.measureText(label).width+10;
+ c.fillStyle='rgba(6,14,26,.92)';c.fillRect(x,Math.max(0,y-23),tw,22);
+ c.fillStyle=color;c.fillText(label,x+5,Math.max(16,y-7));}
+ if(selected!==null){let e=events()[selected];if(e&&frame>=e.start_frame&&frame<=e.end_frame){c.strokeStyle='#fac667';c.lineWidth=4;c.strokeRect(1,1,st.width-2,st.height-2)}}
+}
+function renderEvents(){const root=$('events');root.innerHTML='';events().forEach((e,i)=>{
+ const el=document.createElement('div');el.className='event'+(i===selected?' selected':'');
+ const tag=({issue:'Worth checking',ordinary:'No issue observed',uncertain:'Uncertain',recapture:'Recapture suggested (human)'}[reviews[e.id]])||'Not reviewed';const head=document.createElement('strong');head.textContent=`${e.time_s}s · ${e.kind}`;
+ const meta=document.createElement('div');meta.className='meta';meta.textContent=`Frame ${e.frame} · ${tag}`;
+ const text=document.createElement('div');text.style.marginTop='6px';text.textContent=e.explanation;
+ el.append(head,meta,text);el.onclick=()=>select(i);root.append(el);});
+ if(!events().length)root.textContent='No event exceeded the current thresholds. This does not certify episode quality.';
+ $('timeline').innerHTML='';events().forEach((e,i)=>{let tick=document.createElement('i');
+ tick.style.left=`${100*e.frame/Math.max(1,report.frame_count-1)}%`;tick.style.width='5px';tick.title=e.kind+' @'+e.time_s+'s';tick.onclick=ev=>{ev.stopPropagation();select(i)};$('timeline').append(tick)});let playhead=document.createElement('b');playhead.className='playhead';playhead.style.cssText=`position:absolute;top:0;height:100%;width:2px;z-index:2;background:#e7f6ff;left:${100*frame/Math.max(1,report.frame_count-1)}%;pointer-events:none`;$('timeline').append(playhead)}
+function updateAdvice(){if(Object.values(reviews).includes('recapture')){ $('verdict').textContent='RECAPTURE SUGGESTED · Human-confirmed';$('detail').textContent='A human reviewer recommended recapture; no source data are deleted or rejected automatically.'}else{$('verdict').textContent=report.verdict==='OK'?'OK · No threshold exceedance':'REVIEW · Human inspection recommended';$('detail').textContent=report.verdict==='OK'?'No rule fired; success and full validity remain unverified.':'Possible observation or gripper–object relation anomalies; an operator decides whether to recapture.'}}
+function select(i){if(i<0||i>=events().length)return;stopFramePlayback();video.pause();selected=i;let e=events()[i];frameAt(e.frame);renderEvents();
+ $('selectedHint').textContent=`${e.kind} · Frame ${e.frame} · ${({issue:'Worth checking',ordinary:'No issue observed',uncertain:'Uncertain',recapture:'Recapture suggested (human)'}[reviews[e.id]]||'Not reviewed')}`;
+ $('gif').href=`/api/gif?event=${encodeURIComponent(e.id)}`;
+ for(const b of document.querySelectorAll('#reviewButtons button'))b.classList.toggle('selected',b.dataset.verdict===reviews[e.id]);
+ const feats=report.features||[];let near=feats.reduce((a,b)=>Math.abs(b.frame-e.frame)<Math.abs((a?.frame??999999)-e.frame)?b:a,null);
+ $('oct').textContent=near?`Frame ${near.frame}：Octonion temporal=${fmt(near.octonion_temporal,6)} · 8D linear=${fmt(near.linear8d,6)} · relational residual=${fmt(near.relative_acceleration,6)} (experimental values, not error probabilities).`:'No three-frame feature is available near this event.'}
+async function saveReview(kind){if(selected===null)return;let e=events()[selected];
+ const rsp=await fetch('/api/review',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({event_id:e.id,verdict:kind})});
+ if(!rsp.ok){$('saved').textContent='Save failed: '+await rsp.text();return}
+ if(kind==='clear')delete reviews[e.id];else reviews[e.id]=kind;select(selected);updateAdvice();$('saved').textContent='Human review saved locally.'}
+async function main(){try{
+ report=await (await fetch('/api/report')).json();reviews=await (await fetch('/api/reviews')).json();
+ $('episodeName').textContent=report.episode+(report.episode.startsWith('SYNTHETIC_')?' · Synthetic test fixture':' · RoboInter annotation');
+ $('verdict').textContent=report.verdict==='OK'?'OK · No threshold exceedance':'REVIEW · Human inspection recommended';
+ updateAdvice();
+ $('stats').textContent=`${report.frame_count} frames · ${fmt(report.fps,1)} FPS · ${report.evidence.usable_pairs}/${report.frame_count} paired observations · ${report.events.length} review events`;
+ slider.max=String(Math.max(0,report.frame_count-1));renderEvents();if(events().length)select(0);else frameAt(0);if(video.error||videoUnsupported)setMode(true);
+ video.addEventListener('timeupdate',()=>{if(frameMode)return;frame=Math.min(report.frame_count-1,Math.max(0,Math.round(video.currentTime*report.fps)));slider.value=String(frame);$('position').textContent=`Frame ${frame+1}/${report.frame_count} · t=${fmt(frame/report.fps,2)}s`;draw()});
+ video.addEventListener('loadedmetadata',draw);window.addEventListener('resize',draw);
+ video.addEventListener('error',()=>{videoUnsupported=true;if(report&&!frameMode){setMode(true)}$('playNotice').textContent='This MP4 codec is not supported by your browser. Decoded-frame mode supports continuous playback and event navigation.'});
+ img.addEventListener('load',()=>{if(frameMode&&framePlaying)scheduleFrame()});
+ img.addEventListener('error',()=>{stopFramePlayback();$('playNotice').textContent='Failed to load the frame. Check whether OpenCV can decode the source video.'});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)stopFramePlayback()});
+ }catch(e){$('episodeName').textContent='Load failed: '+e.message}}
+slider.oninput=()=>{stopFramePlayback();video.pause();frameAt(Number(slider.value))};$('timeline').onclick=e=>{stopFramePlayback();video.pause();let r=e.currentTarget.getBoundingClientRect();frameAt((e.clientX-r.left)/r.width*(report.frame_count-1))};
+$('prev').onclick=()=>select(Math.max(0,(selected??0)-1));$('next').onclick=()=>select(Math.min(events().length-1,(selected??-1)+1));
+$('mode').onclick=()=>setMode();$('autoplay').onclick=toggleFramePlayback;$('stepBack').onclick=()=>{stopFramePlayback();video.pause();if(!frameMode)setMode(true);frameAt(frame-1)};$('stepForward').onclick=()=>{stopFramePlayback();video.pause();if(!frameMode)setMode(true);frameAt(frame+1)}; document.querySelectorAll('#reviewButtons button').forEach(b=>b.onclick=()=>saveReview(b.dataset.verdict));
+main();
+</script></body></html>
