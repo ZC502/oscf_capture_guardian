@@ -1,5 +1,6 @@
 # OSCF Capture Guardian
 
+**OSCF = Observation Sequence Compliance Filter**  
 **End-of-Episode Quality Review for Robot Manipulation Data**  
 *Catch annotation and gripper–object interaction review candidates before an episode moves further down the data pipeline.*
 
@@ -9,8 +10,7 @@ OSCF Capture Guardian is an experimental, **local-first, training-free** post-re
 
 ![Real RoboInter DROID-derived annotation review candidate near frame 36](assets/robointer_droid_71062_event_36.gif)
 
-*Real RoboInter Demo review candidate from the DROID-sourced episode `71062_exterior_image_2_left`. OSCF flagged a possible annotation / gripper–object temporal inconsistency; **this is not an independently verified data error**. This compressed GIF is for navigation only.  For detailed verification, refer to the original [ MP4 and LMDB annotations](https://huggingface.co/datasets/InternRobotics/RoboInter-Data/tree/main/Annotation_demo_app) from the [official RoboInter dataset](https://github.com/InternRobotics/RoboInter/tree/main/RoboInterData-Demo). Source video: DROID Dataset Team (CC BY 4.0). Annotations: RoboInter. Preview overlays and compression: OSCF Capture Guardian.*
-
+*Real RoboInter Demo example: DROID-sourced episode `71062_exterior_image_2_left`, near frame 36. OSCF flagged a **review candidate**, not an independently verified data error. This GIF is a compressed preview: verify the original [MP4 and LMDB annotations](https://huggingface.co/datasets/InternRobotics/RoboInter-Data/tree/main/Annotation_demo_app) with the [official RoboInter Demo viewer](https://github.com/InternRobotics/RoboInter/tree/main/RoboInterData-Demo). Video: [DROID](https://droid-dataset.github.io/) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)); annotations: [RoboInter](https://huggingface.co/datasets/InternRobotics/RoboInter-Data); box overlays and GIF compression: OSCF.*
 
 [See a second review candidate from the same recorded episode](assets/robointer_droid_71062_event_205.gif) (near frame 205). **No source MP4 or LMDB is redistributed in this repository.**
 
@@ -38,7 +38,7 @@ The built-in demo generates two **synthetic** episodes with identical visual mot
 | Browser playback with decoded-frame fallback | Supported, including sequential frame playback |
 | Event navigation, human review, local persistence | Supported |
 | Short GIF preview | Supported; Pillow only, no FFmpeg executable |
-| Native LeRobot episodes, Isaac Lab HDF5, MuJoCo state logs, ROS bags | **Not yet supported—collaboration welcome** |
+| Native LeRobot episodes, Isaac Lab HDF5, MuJoCo state logs, ROS bags | **Not yet supported** |
 
 **Outputs:** `OK` means *no configured detector fired*; `REVIEW` means *inspect these moments*. A `RECAPTURE SUGGESTED` status requires an explicit human selection. None of these labels certify dataset quality. Original video and annotations are never automatically deleted or uploaded.
 
@@ -83,23 +83,11 @@ Open **http://127.0.0.1:8766**, or use `start_robointer_windows.bat`. The tool r
 
 **Security:** RoboInter Demo LMDB values are Python-pickled objects. Deserializing untrusted pickles can execute code. Only open data from a source you trust; do not point this tool at arbitrary third-party LMDB files.
 
-### Real RoboInter evaluation and media permissions
+### Real RoboInter evaluation
 
 The adapter has been exercised on **19 locally downloaded RoboInter Demo videos** on Windows. Reviewers identified candidates such as unstable object-box sizes and missing annotations, alongside normal changes of manipulation target. This is **preliminary, manually inspected evidence—not a benchmark**: the dataset has not been exhaustively labeled for errors or misses, and no zero-false-positive or recapture-efficiency claim is made.
 
-**Media provenance:** This release candidate includes only two short **derived preview GIFs** from the DROID-sourced RoboInter Demo episode `71062_exterior_image_2_left`; it does **not** redistribute the source MP4, LMDB, or any RH20T-NC `scene_0006`–`scene_0010` material. DROID's original dataset is CC BY 4.0; RoboInter instructs users to check its own and underlying dataset terms separately. See [THIRD_PARTY_MEDIA.md](THIRD_PARTY_MEDIA.md) for source URLs, credits, modification notice, and the remaining check on RoboInter annotation-overlay reuse **before public posting**. This repository's software license does not override third-party media terms.
-
-## What to test / how to collaborate
-
-I am looking for collaborators who build **robot demonstration capture tools, data collection workflows, grippers/dexterous hands, or dataset QA systems**. The next high-value step is to test the tool on data from a real capture pipeline and decide where post-episode feedback should be surfaced.
-
-Useful contributions include:
-
-- A small **authorized** episode plus a description of annotation/capture failures (or just a sanitized event trace).
-- Feedback about whether the warning means **keep**, **relabel**, **inspect**, or **recapture** in your workflow.
-- Help building adapters for **LeRobot**, **Isaac Lab demonstration HDF5**, **MuJoCo recordings**, or **ROS/Gazebo data**, with appropriate timestamp and coordinate conventions.
-
-Please open a GitHub Issue or Discussion **after the repository is published**, or share a reproducible setup. Do not post private capture footage or sensitive recordings publicly.
+**Media note:** The two preview GIFs come from **one DROID-sourced episode**, not two independent cases. The project does not redistribute source MP4s or LMDB annotations. The DROID source is CC BY 4.0; any reuse of RoboInter-derived annotations must also follow the applicable RoboInter terms. The code license does not license third-party footage.
 
 ## Development check
 
@@ -112,10 +100,9 @@ The smoke test uses **synthetic** data. For real data, confirm that frames decod
 
 ## Research notes and limitations
 
-OSCF is an **experimental visual annotation and temporal relation auditor**, not a robot controller, a sensor synchronizer, a grasp-success verifier, or a 3-D dynamics/causality engine. The current RoboInter Demo provides a single annotated `object_box` slot, not a guaranteed persistent ID for every object. A change in the annotated object may be a normal task transition; a gap may be occlusion or an object leaving view. Two-dimensional box overlap is not proof of physical contact.
+OSCF is an **experimental visual annotation and temporal relation auditor**, not a robot controller, a sensor synchronizer, a grasp-success verifier, or a 3-D dynamics engine. The current RoboInter Demo provides a single annotated `object_box` slot, not a guaranteed persistent ID for every object. A change in the annotated object may be a normal task transition; a gap may be occlusion or an object leaving view. Two-dimensional box overlap is not proof of physical contact.
 
-The project also implements **standard Cayley–Dickson octonion multiplication and associator features**. The mapping from video measurements to octonions is exploratory: the associator alone does not establish physical causality, and octonion-derived scores are **not used to make the current automatic `OK`/`REVIEW` decision**. Their incremental benefit over conventional motion and relational features remains to be benchmarked.
+The project also implements **standard Cayley–Dickson octonion multiplication and associator features**. 
+The octonion representation is experimental; nonassociative algebra **does not, by itself, establish physical causality**. For the underlying mathematics, see Wang Hongji (王洪吉), * Principles of Octonion Mathematical Physics（《八元数数学物理原理》）* (Chinese-language reference; Tianjin Science and Technology Press, 2020; ISBN 978-7-5576-8256-9). This reference does not validate the OSCF detector. Thresholds have not been calibrated on a representative capture dataset.
 
-For readers interested in the underlying mathematics: John C. Baez, [*The Octonions* (2002)](https://doi.org/10.1090/S0273-0979-01-00934-X). This is a mathematical reference, not validation of OSCF's application. All current detector thresholds are experimental and were not calibrated to a representative robot-capture dataset.
-
-**Release status:** research / collaborator preview. No native LeRobot, Isaac Lab, MuJoCo, or ROS/Gazebo adapter is included yet. No statistical false-positive rate, false-negative rate, physical causal correctness, or production-grade reliability is claimed.
+**Release status:** research preview. No native LeRobot, Isaac Lab, MuJoCo, or ROS/Gazebo adapter is included yet. No statistical false-positive rate, false-negative rate, physical causal correctness, or production-grade reliability is claimed.
