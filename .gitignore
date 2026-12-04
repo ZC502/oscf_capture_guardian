@@ -1,0 +1,26 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+.env
+*.log
+runs/
+demo/run/
+*.mdb
+*.lmdb
+*.hdf5
+*.h5
+*.bag
+*.db3
+*.mcap
+*.zip
+# Keep only the deterministic synthetic preview committed intentionally.
+!demo/preview.gif
+# Never commit user videos or derived third-party dataset media.
+*.mp4
+!demo/SYNTHETIC_CLEAN.mp4
+!demo/SYNTHETIC_FAULT.mp4
+*_private.gif
+*robointer*preview*.gif
+human_reviews.json
